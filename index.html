@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>🌸 TokiBerry - OBS Clock 🌸</title>
+  <meta name="description" content ="A very cute, simple clock for OBS Overlay. Customize, preview, and output your stream overlay">
+
+  <!-- External Library CDNs (Included dynamically for robustness) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.10.6/dayjs.min.js"></script>
+  
+  <!-- Cute Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Comfortaa:wght@400;700&family=Fredoka:wght@300..700&family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&family=Nunito:ital,wght@0,300..900;1,300..900&family=Pacifico&family=Quicksand:wght@300..700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" rel="stylesheet">
+  <script src="script/effects.js" type="application/javascript"></script>
+
+</head>
+<body>
+
+  <div id="app-container">
+
+    <!-- Configuration sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>🌸 TokiBerry - OBS Clock <span class="kawaii-heart-badge">ver 1</span></h1>
+        <p class="subtitle">A very cute, simple clock for OBS Overlay.<br>Customize, preview, and output your stream overlay</p>
+      </div>
+
+      <div class="sidebar-scroll">
+
+        <!-- Theme presets -->
+        <div class="settings-group">
+          <div class="group-title">⭐️ Quick Presets</div>
+          <div class="presets-grid">
+            <button class="preset-btn active" onclick="loadPreset('pink-cream')">Sakura Milk</button>
+            <button class="preset-btn" onclick="loadPreset('dark-chocolate')">Cocoa Berry</button>
+            <button class="preset-btn" onclick="loadPreset('lavender-dreams')">Lulu Lavender</button>
+            <button class="preset-btn" onclick="loadPreset('mint-cream')">Choco Mint</button>
+            <button class="preset-btn" onclick="loadPreset('cyber-neon')">Cyber Pop</button>
+            <button class="preset-btn" onclick="loadPreset('glass-pure')">Frosted Cloud</button>
+          </div>
+        </div>
+
+        <!-- Customizable header text block -->
+        <div class="settings-group">
+          <div class="group-title">✍️ Top Header Text</div>
+          <div class="form-item">
+            <label for="input-live-text1">Row 1 Text (Accent color)</label>
+            <input type="text" id="input-live-text1" class="input-text" value="PH-EN" oninput="updateClockSettings()">
+          </div>
+          <div class="form-row">
+            <div class="form-item">
+              <label for="input-live-text2">Row 2 Text</label>
+              <input type="text" id="input-live-text2" class="input-text" value="JP-KR" oninput="updateClockSettings()">
+            </div>
+            <div class="form-item">
+              <label for="input-live-sub">Sub label</label>
+              <input type="text" id="input-live-sub" class="input-text" value="(Sub)" oninput="updateClockSettings()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Fonts and typography customizations -->
+        <div class="settings-group">
+          <div class="group-title">🔤 Font & Sizing</div>
+          <div class="form-item">
+            <label for="input-font">Main Font Family</label>
+            <select id="input-font" class="select-input" onchange="updateClockSettings()">
+              <option value="'M PLUS Rounded 1c', sans-serif">M PLUS Rounded 1c</option>
+              <option value="'Fredoka', sans-serif">Fredoka (Extra Cute)</option>
+              <option value="'Nunito', sans-serif">Nunito (Friendly)</option>
+              <option value="'Quicksand', sans-serif">Quicksand (Round & Thin)</option>
+              <option value="'Cherry Bomb One', cursive">Cherry Bomb (Chubby)</option>
+              <option value="'Pacifico', cursive">Pacifico (Beautiful Script)</option>
+              <option value="'Comfortaa', sans-serif">Comfortaa (Modern Round)</option>
+              <option value="'Roboto', sans-serif">Roboto Classic</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-item">
+              <label>Clock Size (px)</label>
+              <div class="slider-container">
+                <input type="range" id="input-size-time" class="slider" min="40" max="120" value="65" oninput="updateClockSettings()">
+                <span class="slider-val" id="val-size-time">55</span>
+              </div>
+            </div>
+            <div class="form-item">
+              <label>Header Text Size (px)</label>
+              <div class="slider-container">
+                <input type="range" id="input-size-header" class="slider" min="12" max="40" value="22" oninput="updateClockSettings()">
+                <span class="slider-val" id="val-size-header">22</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-item">
+              <label>Date Text Size (px)</label>
+              <div class="slider-container">
+                <input type="range" id="input-size-date" class="slider" min="12" max="50" value="30" oninput="updateClockSettings()">
+                <span class="slider-val" id="val-size-date">30</span>
+              </div>
+            </div>
+            <div class="form-item">
+              <label>Letter Spacing (px)</label>
+              <div class="slider-container">
+                <input type="range" id="input-spacing" class="slider" min="-5" max="10" value="-1" oninput="updateClockSettings()">
+                <span class="slider-val" id="val-spacing">-1</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-item">
+              <label>Widget Scale</label>
+              <div class="slider-container">
+                <input type="range" id="input-scale" class="slider" min="0.5" max="2.0" step="0.1" value="1.0" oninput="updateClockSettings()">
+                <span class="slider-val" id="val-scale">1.0</span>
+              </div>
+            </div>
+            <div class="form-item">
+              <label>Widget Width (px)</label>
+              <div class="slider-container">
+                <input type="range" id="input-width-widget" class="slider" min="120" max="600" value="200" oninput="updateClockSettings()">
+                <span class="slider-val" id="val-width-widget">200</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Color customizations -->
+        <div class="settings-group">
+          <div class="group-title">🎨 Color Palette & Borders</div>
+          <div class="form-item">
+            <label>Text Base Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="color-text" class="color-input" value="#4E1E00" onchange="syncColorInput(this)">
+              <div class="color-hex-label" id="hex-text">#4E1E00</div>
+            </div>
+          </div>
+          <div class="form-item">
+            <label>Accent Color (Day & Highlight)</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="color-accent" class="color-input" value="#FF1F78" onchange="syncColorInput(this)">
+              <div class="color-hex-label" id="hex-accent">#FF1F78</div>
+            </div>
+          </div>
+          <div class="form-item">
+            <label>Background Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="color-bg" class="color-input" value="#FFFDF5" onchange="syncColorInput(this)">
+              <div class="color-hex-label" id="hex-bg">#FFFDF5</div>
+            </div>
+          </div>
+          <div class="form-item">
+            <label>Bg Opacity (%)</label>
+            <div class="slider-container">
+              <input type="range" id="input-bg-opacity" class="slider" min="0" max="100" value="100" oninput="updateClockSettings()">
+              <span class="slider-val" id="val-bg-opacity">100</span>
+            </div>
+          </div>
+
+          <!-- Independent Outer Border Settings -->
+          <div class="form-item" style="border-top: 2px dashed var(--kawaii-border); padding-top: 14px; margin-top: 14px;">
+            <label>Outer Border Style</label>
+            <select id="input-border-style" class="select-input" onchange="updateClockSettings()">
+              <option value="dotted">Dotted</option>
+              <option value="dashed">Dashed</option>
+              <option value="solid">Solid</option>
+              <option value="double">Double</option>
+              <option value="none">None (No Border)</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label>Outer Border Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="color-border" class="color-input" value="#4E1E00" onchange="syncColorInput(this)">
+              <div class="color-hex-label" id="hex-border">#4E1E00</div>
+            </div>
+          </div>
+          <div class="form-item">
+            <label>Outer Border Width</label>
+            <div class="slider-container">
+              <input type="range" id="input-border-width" class="slider" min="0" max="15" value="5" oninput="updateClockSettings()">
+              <span class="slider-val" id="val-border-width">5px</span>
+            </div>
+          </div>
+          <div class="form-item">
+            <label>Corners Radius (px)</label>
+            <div class="slider-container">
+              <input type="range" id="input-radius" class="slider" min="0" max="100" value="10" oninput="updateClockSettings()">
+              <span class="slider-val" id="val-radius">10</span>
+            </div>
+          </div>
+
+          <!-- Independent Inner Separators Settings -->
+          <div class="form-item" style="border-top: 2px dashed var(--kawaii-border); padding-top: 14px; margin-top: 14px;">
+            <label>Inner Separator Style</label>
+            <select id="input-inner-style" class="select-input" onchange="updateClockSettings()">
+              <option value="dotted">Dotted</option>
+              <option value="dashed">Dashed</option>
+              <option value="solid">Solid</option>
+              <option value="double">Double</option>
+              <option value="none">None (No Separator)</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label>Inner Separator Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="color-inner" class="color-input" value="#4E1E00" onchange="syncColorInput(this)">
+              <div class="color-hex-label" id="hex-inner">#4E1E00</div>
+            </div>
+          </div>
+          <div class="form-item">
+            <label>Inner Separator Width</label>
+            <div class="slider-container">
+              <input type="range" id="input-inner-width" class="slider" min="0" max="15" value="5" oninput="updateClockSettings()">
+              <span class="slider-val" id="val-inner-width">5px</span>
+            </div>
+          </div>
+
+          <!-- Frames, Edges & Kawaii Shadows -->
+          <div class="form-item" style="border-top: 2px dashed var(--kawaii-border); padding-top: 14px; margin-top: 14px;">
+            <label>Widget Frame Edge Style</label>
+            <select id="input-edge-style" class="select-input" onchange="updateClockSettings()">
+              <option value="normal">Standard Box</option>
+              <option value="ribbon-bottom">Ribbon Banner (Bottom Swallowtail)</option>
+              <option value="ribbon-both">Horizontal Banner (Double Swallowtail)</option>
+              <option value="ticket">Cute Retro Ticket (Cut Corners)</option>
+              <option value="pennant">Pointy Pennant (Flag Banner)</option>
+            </select>
+            <span class="note" style="font-size:12px; font-style: italic;">* If you enabled this with the border, make sure to tweak the width so it recalculates it!</span>
+          </div>
+          <div class="form-item" style="border-top: 2px dashed var(--kawaii-border); padding-top: 14px; margin-top: 14px;">
+            <label>Kawaii Shadow Style</label>
+            <select id="input-shadow-style" class="select-input" onchange="updateClockSettings()">
+              <option value="none">No Shadow</option>
+              <option value="soft">☁️ Soft Pastel Puff</option>
+              <option value="retro">👾 Retro Kawaii Pop</option>
+              <option value="glow">✨ Cozy Magic Glow</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label>Shadow Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="color-shadow" class="color-input" value="#FF85A2" onchange="syncColorInput(this)">
+              <div class="color-hex-label" id="hex-shadow">#FF85A2</div>
+            </div>
+          </div>
+
+          <!-- Glow effect -->
+          <div class="form-item" style="border-top: 2px dashed var(--kawaii-border); padding-top: 14px; margin-top: 14px;">
+            <label>Legacy Glow / Shadow</label>
+            <select id="input-glow" class="select-input" onchange="updateClockSettings()">
+              <option value="none">None</option>
+              <option value="soft">Soft Glow</option>
+              <option value="strong">Neon Glow</option>
+              <option value="border">Border Sync Glow</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Date & Time Options -->
+        <div class="settings-group">
+          <div class="group-title">📅 Date & Format</div>
+          <div class="form-item">
+            <label for="input-date-format">Date Variation</label>
+            <select id="input-date-format" class="select-input" onchange="updateClockSettings()">
+              <option value="MM/DD">MM/DD (e.g. 10/24)</option>
+              <option value="DD/MM">DD/MM (e.g. 24/10)</option>
+              <option value="MMMM DD">Month DD (e.g. October 24)</option>
+              <option value="DD MMMM">DD Month (e.g. 24 October)</option>
+              <option value="YYYY/MM/DD">YYYY/MM/DD</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label for="input-day-format">Day of Week style</label>
+            <select id="input-day-format" class="select-input" onchange="updateClockSettings()">
+              <option value="uppercase">UPPERCASE (FRIDAY)</option>
+              <option value="lowercase">lowercase (friday)</option>
+              <option value="capitalize">Capitalize (Friday)</option>
+              <option value="short">Short (FRI)</option>
+              <option value="short-low">Short Lowercase (fri)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-item">
+              <label for="input-time-format">Time Format</label>
+              <select id="input-time-format" class="select-input" onchange="updateClockSettings()">
+                <option value="HH:mm">24 Hour (HH:MM)</option>
+                <option value="hh:mm">12 Hour (HH:MM)</option>
+                <option value="hh:mm A">12 Hour with AM/PM</option>
+              </select>
+            </div>
+            <div class="form-item">
+              <label for="input-colon-anim">Colon Effect</label>
+              <select id="input-colon-anim" class="select-input" onchange="updateClockSettings()">
+                <option value="anim-blink">Blinking</option>
+                <option value="anim-pulse">Pulsing Size</option>
+                <option value="anim-glow">Glow Pulse</option>
+                <option value="anim-solid">Steady Solid</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row" style="border-top: 2px dashed var(--kawaii-border); padding-top: 14px; margin-top: 14px; margin-bottom: 14px;">
+            <div class="form-item">
+              <label class="switch-label">
+                <input type="checkbox" id="input-show-seconds" class="switch-input" onchange="updateClockSettings()">
+                <div class="switch-visual"></div>
+                <span>Show Seconds</span>
+              </label>
+            </div>
+            <div class="form-item">
+              <label for="input-seconds-style">Seconds Style</label>
+              <select id="input-seconds-style" class="select-input" onchange="updateClockSettings()">
+                <option value="superscript">Tiny Superscript</option>
+                <option value="standard">Standard Inline</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cute Extras & Customizations -->
+        <div class="settings-group">
+          <div class="group-title">🧸 Kawaii Extras</div>
+          <div class="form-item">
+            <label for="input-particles">Floating Sparkles</label>
+            <select id="input-particles" class="select-input" onchange="updateClockSettings()">
+              <option value="none">No Particles</option>
+              <option value="sparkles">✨ Sparkles</option>
+              <option value="hearts">💖 Soft Hearts</option>
+              <option value="sakura">🌸 Cherry Blossoms</option>
+              <option value="stars">⭐️ Tiny Stars</option>
+              <option value="mixed">🦄 Mixed Magic</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label for="input-digit-anim">Digit Update Animation</label>
+            <select id="input-digit-anim" class="select-input" onchange="updateClockSettings()">
+              <option value="none">No transition</option>
+              <option value="pop">Cute Pop scale</option>
+              <option value="slide">Smooth Slide Down</option>
+              <option value="roll">Kawaii Flip Roll</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Layout and Preset Positioning -->
+        <div class="settings-group">
+          <div class="group-title">📐 Canvas Placement Presets</div>
+          <div class="presets-grid">
+            <button class="preset-btn" onclick="setAlignPreset('top-center')">Top Centered</button>
+            <button class="preset-btn" onclick="setAlignPreset('top-left')">Top Left</button>
+            <button class="preset-btn" onclick="setAlignPreset('top-right')">Top Right</button>
+            <button class="preset-btn" onclick="setAlignPreset('bottom-left')">Bottom Left</button>
+            <button class="preset-btn" onclick="setAlignPreset('bottom-right')">Bottom Right</button>
+            <button class="preset-btn" onclick="setAlignPreset('center')">Dead Center</button>
+          </div>
+          <div class="form-row" style="margin-top: 10px;">
+            <div class="form-item">
+              <label>Offset X (px)</label>
+              <input type="number" id="input-pos-x" class="input-text" value="0" oninput="updateClockSettings()">
+            </div>
+            <div class="form-item">
+              <label>Offset Y (px)</label>
+              <input type="number" id="input-pos-y" class="input-text" value="0" oninput="updateClockSettings()">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action buttons -->
+      <div class="sidebar-actions">
+        <button class="btn btn-pink" onclick="toggleObsMode(true)">
+          🖥️ Fullscreen OBS Mode
+        </button>
+        <button class="btn btn-outline" onclick="openShareModal()">
+          🔗 Copy OBS Link & Settings
+        </button>
+        <button class="btn btn-outline" style="font-size:12px; padding: 8px;" onclick="resetToRef()">
+          🔄 Reset to original "clock01.html" values
+        </button>
+      </div>
+    </aside>
+
+    <!-- Preview Canvas Area -->
+    <main id="preview-area">
+      <div class="preview-bar">
+        <div class="preview-title">
+          <div class="indicator"></div>
+          <span>Interactive 1920x1080 Viewport</span>
+        </div>
+        <div class="canvas-options">
+          <span>Bg Tester:</span>
+          <button class="canvas-bg-toggle" onclick="changeCanvasBg('transparent')">Checkerboard (OBS Standard)</button>
+          <button class="canvas-bg-toggle" onclick="changeCanvasBg('greenscreen')">Green Screen</button>
+        </div>
+      </div>
+
+      <div id="canvas-container" class="bg-obs-transparent">
+        
+        <!-- Exact 1920x1080 Viewport representing the stream -->
+        <div id="canvas-viewport">
+
+          <!-- Draggable & customizable Clock element (Outer wrapper for scaling, dragging, and shadows) -->
+          <div id="clock-widget" class="nowtime" style="width: 200px;">
+            
+            <div class="drag-helper">↕️ Drag to move</div>
+
+            <!-- Inner container that holds backgrounds, borders, clip-path, and padding -->
+            <div id="clock-widget-inner" style="width: 100%; height: 100%; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; position: relative;">
+
+              <!-- Sparkles layer -->
+              <div class="cute-particles" id="particles-container"></div>
+
+              <div class="live">
+                <div id="live">
+                  <span class="accent"><b>PH-EN</b></span><br/>
+                  JP-KR <sup>(Sub)</sup>
+                </div>
+              </div>
+
+              <!-- Time Container -->
+              <div id="time-container">
+                <div id="time">12<span id="colon" class="anim-blink">:</span>34</div>
+              </div>
+
+              <!-- Date and Day block -->
+              <div id="date">
+                <span id="date-display">10/24</span>
+                <br/>
+                <span class="date accent" id="day-display">FRIDAY</span>
+              </div>
+
+            </div>
+
+            <!-- SVG border overlay that follows custom edge contours -->
+            <svg id="widget-frame-svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; display: none;">
+              <polygon id="widget-frame-polygon" points="" fill="none" />
+            </svg>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="obs-hint">
+        💡 <b>Tips for Streamers:</b><br/>
+        • Click and <b>drag the clock</b> anywhere in the 1920x1080 preview! <br/>
+        • All changes generate a custom URL. Copy it via <b>"Copy OBS Link"</b> and load in OBS Browser Source at 1920x1080. It will run automatically without the sidebars! <br>
+        • Design your clock <b>first</b> before you drag the clock where you like <br>
+        • When on <b>Fullscreen OBS mode</b>, Press <b>O</b> or hover at the <b>bottom right</b> to see the settings!
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Float Action to restore controls when in OBS full view mode -->
+  <button id="exit-obs-btn" title="Exit Fullscreen OBS Mode / Show Controls" onclick="toggleObsMode(false)">
+    ⚙️
+  </button>
+
+  <!-- Modal backdrop -->
+  <div class="modal-backdrop" id="share-modal-backdrop" onclick="closeShareModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2>💝 OBS Source Setup Link</h2>
+      <p>This URL stores all your styling configuration. Simply add a <b>Browser Source</b> in OBS, set the dimensions to <b>1920</b> x <b>1080</b>, paste this URL, and you're good to go!</p>
+      
+      <div class="modal-code" id="obs-url-box">http://...</div>
+
+      <p style="font-size: 12px; color: var(--kawaii-gray);">Note: To re-edit your clock later directly from OBS, just copy the URL, open it in your web browser, modify your settings, and paste the new URL back into OBS!</p>
+      
+      <div class="modal-buttons" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;">
+        <input type="file" id="import-settings-file" style="display: none;" onchange="importSettings(event)">
+        <button class="btn btn-outline" style="font-size: 13px; padding: 8px 12px;" onclick="document.getElementById('import-settings-file').click()">📂 Import Settings JSON</button>
+        <button class="btn btn-outline" style="font-size: 13px; padding: 8px 12px;" onclick="downloadSettings()">💾 Download Settings Backup</button>
+        <button class="btn btn-outline" style="font-size: 13px; padding: 8px 12px;" onclick="closeShareModal()">Close</button>
+        <button class="btn btn-pink" style="font-size: 13px; padding: 8px 12px;" onclick="copyObsUrl()">Copy Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiny bottom pop notification -->
+  <div class="toast" id="toast">Link copied to clipboard! 🌸</div>
+
+</body>
+</html>
