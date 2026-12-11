@@ -5,8 +5,8 @@
 
 
 # 🌸 TokiBerry - OBS Clock 🌸
-A very cute, simple clock for OBS Overlay.<br>Customize, preview, and output your stream overlay
-
+A very cute, simple clock for OBS Overlay.<br>Customize, preview, and output your stream overlay!
+I originally created this HTML clock for my own OBS stream and later used AI assistance to make it more flexible and customizable for other users.
 
 ## Stuff Used
 
