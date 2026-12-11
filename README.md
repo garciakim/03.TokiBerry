@@ -11,4 +11,4 @@ A very cute, simple clock for OBS Overlay.<br>Customize, preview, and output you
 ## Stuff Used
 
 HTML, CSS & JavaScript
-"AI-assisted Coding" / HITL to make changes on the CSS - hovers, JS - polygons and JS - Default
+"AI-assisted Coding" / HITL to make changes on the CSS - hovers, JS - polygons and JS - Default values
