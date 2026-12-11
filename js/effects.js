@@ -4,7 +4,7 @@
       topText2: "JP-KR",
       topSub: "(Sub)",
       fontFamily: "'M PLUS Rounded 1c', sans-serif",
-      timeFontSize: 65,
+      timeFontSize: 55,
       headerFontSize: 22,
       dateFontSize: 30,
       letterSpacing: -1,
