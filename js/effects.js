@@ -1,4 +1,4 @@
-  // Variables holding configuration
+ // Variables holding configuration
     let settings = {
       topText1: "PH-EN",
       topText2: "JP-KR",
