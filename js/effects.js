@@ -1,7 +1,7 @@
  // Variables holding configuration
     let settings = {
-      topText1: "PH-EN",
-      topText2: "JP-KR",
+      topText1: "Live",
+      topText2: "English",
       topSub: "(Sub)",
       fontFamily: "'M PLUS Rounded 1c', sans-serif",
       timeFontSize: 55,
@@ -57,8 +57,8 @@
     // Presets definitions
     const presets = {
       "pink-cream": {
-        topText1: "PH-EN",
-        topText2: "JP-KR",
+        topText1: "Live",
+        topText2: "English",
         topSub: "(Sub)",
         fontFamily: "'M PLUS Rounded 1c', sans-serif",
         timeFontSize: 65,
@@ -889,8 +889,8 @@
     // Reset settings to default clock01.html reference
     function resetToRef() {
       settings = {
-        topText1: "PH-EN",
-        topText2: "JP-KR",
+        topText1: "Live",
+        topText2: "English",
         topSub: "(Sub)",
         fontFamily: "'M PLUS Rounded 1c', sans-serif",
         timeFontSize: 65,
